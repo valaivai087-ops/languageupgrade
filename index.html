@@ -1,0 +1,1201 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Upgrade OS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f5;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #deded8;
+      --panel: #ffffff;
+      --soft: #efefea;
+      --accent: #0f766e;
+      --accent-2: #9f1239;
+      --accent-3: #1d4ed8;
+      --shadow: 0 18px 44px rgba(17, 17, 17, .08);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      min-height: 40px;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); border-color: #b8b8b0; }
+    button.active, .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, .74);
+      backdrop-filter: blur(24px);
+      padding: 24px 18px;
+      overflow: auto;
+    }
+
+    main {
+      min-width: 0;
+      padding: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: conic-gradient(from 210deg, var(--accent), #111, var(--accent-2), var(--accent));
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 20px; line-height: 1.2; }
+    h2 { font-size: 28px; line-height: 1.15; margin-bottom: 14px; }
+    h3 { font-size: 17px; line-height: 1.3; }
+    .sub { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .nav button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      width: 100%;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--panel);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .daily, .control, .card, .module, .diagram, .list-item {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .daily {
+      min-height: 348px;
+      padding: 26px;
+      display: grid;
+      align-content: space-between;
+      gap: 22px;
+    }
+
+    .daily-quote {
+      font-size: clamp(30px, 4vw, 58px);
+      line-height: 1.08;
+      max-width: 980px;
+    }
+
+    .english {
+      color: var(--accent-3);
+      font-size: 18px;
+      line-height: 1.45;
+      margin-top: 16px;
+    }
+
+    .toolbar, .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .control {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      box-shadow: none;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .search:focus { border-color: var(--ink); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 18px;
+      min-height: 384px;
+      box-shadow: none;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--soft);
+      color: #333;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .quote {
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .plain {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .fields {
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .field b { color: #222; font-weight: 650; }
+
+    .module {
+      padding: 16px;
+      box-shadow: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .module strong { font-size: 20px; }
+
+    .module-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .module-en {
+      color: var(--accent-3);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .module-detail {
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .detail-row b {
+      color: #222;
+      font-weight: 700;
+    }
+
+    .detail-row span {
+      min-width: 0;
+    }
+
+    .diagram {
+      padding: 18px;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .node {
+      min-height: 78px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: var(--soft);
+      display: grid;
+      align-content: center;
+      gap: 4px;
+    }
+
+    .node b { font-size: 14px; }
+    .node span { color: var(--muted); font-size: 12px; line-height: 1.35; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(96px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .flow .node { min-width: 96px; }
+
+    .list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      box-shadow: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .pill {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #fff;
+      color: #222;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .small-btn {
+      width: 40px;
+      min-width: 40px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .seg {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      width: max-content;
+      background: #fff;
+    }
+
+    .seg button {
+      border: 0;
+      border-radius: 0;
+      min-height: 36px;
+    }
+
+    mark {
+      background: #fff2a8;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      main { padding: 18px; }
+      .hero { grid-template-columns: 1fr; }
+      .span-8, .span-4, .span-6 { grid-column: span 12; }
+    }
+
+    @media (max-width: 640px) {
+      aside { padding: 18px; }
+      main { padding: 14px; }
+      .daily { min-height: 420px; padding: 18px; }
+      .daily-quote { font-size: 34px; }
+      .field { grid-template-columns: 1fr; gap: 2px; }
+      .diagram-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>Language Upgrade OS</h1>
+          <p class="sub">離線雙語大腦更新系統</p>
+        </div>
+      </div>
+
+      <div class="nav" id="nav"></div>
+
+      <div class="stats">
+        <div class="stat"><b id="streak">0</b><span class="sub">連續天數</span></div>
+        <div class="stat"><b id="readCount">0</b><span class="sub">閱讀紀錄</span></div>
+        <div class="stat"><b id="favCount">0</b><span class="sub">我的最愛</span></div>
+        <div class="stat"><b id="totalCount">1000</b><span class="sub">知識卡片</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" id="home">
+        <article class="daily">
+          <div>
+            <p class="tag">今日一句高維語言</p>
+            <h2 class="daily-quote" id="dailyQuote"></h2>
+            <p class="english" id="dailyEnglish"></p>
+          </div>
+          <div>
+            <p class="plain" id="dailyPlain"></p>
+            <div class="toolbar" style="margin-top:18px">
+              <button id="speakDaily" title="朗讀英文">🔊 英文發音</button>
+              <button id="favDaily" title="收藏今日卡片">♡ 收藏</button>
+              <button id="nextDaily" title="換一張">↻ 換一句</button>
+            </div>
+          </div>
+        </article>
+
+        <section class="control">
+          <h2>今日世界模型</h2>
+          <p class="plain" id="dailyModel"></p>
+          <div class="fields">
+            <div class="field"><b>今日反思</b><span id="dailyReflection"></span></div>
+            <div class="field"><b>今日挑戰</b><span id="dailyChallenge"></span></div>
+            <div class="field"><b>今日行動</b><span id="dailyAction"></span></div>
+          </div>
+          <input class="search" id="search" placeholder="搜尋主題、能力、模型、情緒、人生問題">
+          <div class="seg" aria-label="語言模式">
+            <button id="modeBoth" class="active">中英</button>
+            <button id="modeZh">中文</button>
+            <button id="modeEn">English</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="section" id="modules">
+        <div class="section-head">
+          <div>
+            <h2>十大能力</h2>
+            <p class="sub">每天用同一套作業系統更新不同主題。</p>
+          </div>
+        </div>
+        <div class="grid" id="moduleGrid"></div>
+      </section>
+
+      <section class="section" id="cards">
+        <div class="section-head">
+          <div>
+            <h2>卡片學習</h2>
+            <p class="sub" id="resultText">顯示 1000 張卡片</p>
+          </div>
+          <div class="toolbar">
+            <button id="tenBtn">每日十句</button>
+            <button id="favOnly">我的最愛</button>
+          </div>
+        </div>
+        <div class="row" id="filters"></div>
+        <div class="cards" id="cardGrid" style="margin-top:14px"></div>
+      </section>
+
+      <section class="section" id="visuals">
+        <div class="section-head">
+          <div>
+            <h2>圖像模式</h2>
+            <p class="sub">心智圖、九宮格與系統流程全部離線生成。</p>
+          </div>
+          <div class="seg">
+            <button class="active" data-view="grid9">九宮格</button>
+            <button data-view="flow">流程圖</button>
+          </div>
+        </div>
+        <div class="diagram" id="diagram"></div>
+      </section>
+
+      <section class="section" id="history">
+        <div class="section-head">
+          <div>
+            <h2>閱讀紀錄</h2>
+            <p class="sub">本機儲存，不上傳。</p>
+          </div>
+        </div>
+        <div class="list" id="historyList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const modules = [
+      {
+        name: "語言升維OS",
+        enName: "Language Upgrade OS",
+        zh: "把低維情緒語言轉成高維模型語言，讓大腦從抱怨進入更新。",
+        en: "Transform low-level emotional language into high-level model language so the brain can move from complaint to update.",
+        mechanism: "低維語句 → 情緒訊號 → 預測誤差 → 模型假設 → 可行動語言。",
+        formula: "L↑ = Emotion Signal + Model Frame + Next Action",
+        essence: "語言不是描述現實而已，語言會決定大腦能看見哪些選項。",
+        wisdom: "先升級說法，再升級做法；能命名的人，才有機會控制。",
+        model: "預測編碼模型：情緒代表預測與現實之間的誤差，需要更新內部模型。",
+        example: "我很焦慮 → 目前預測誤差增加，我需要更多回饋與更小步驗證。"
+      },
+      {
+        name: "抽象能力OS",
+        enName: "Abstraction OS",
+        zh: "把單一事件抽出模式、規律與原理，讓經驗可以重複使用。",
+        en: "Extract patterns, rules, and principles from events so experience becomes reusable.",
+        mechanism: "事件 → 重複模式 → 穩定規律 → 可遷移原理。",
+        formula: "Principle = Event - Noise + Repeated Pattern",
+        essence: "抽象能力是把生活資料壓縮成可操作智慧的能力。",
+        wisdom: "高手不只記得發生什麼，而是看見為什麼會一再發生。",
+        model: "資料壓縮模型：好原理能用更少字解釋更多現象。",
+        example: "一次考差是事件；每次都錯同類題是模式；缺乏回饋迴路才是原理。"
+      },
+      {
+        name: "結構能力OS",
+        enName: "Structural Thinking OS",
+        zh: "用本體、結構、機制、控制、更新、智慧六層拆解任何主題。",
+        en: "Analyze any topic through entity, structure, mechanism, control, update, and wisdom layers.",
+        mechanism: "主題 → 元素 → 關係 → 運作機制 → 控制點 → 更新策略。",
+        formula: "Understanding = Elements + Relations + Mechanism + Control",
+        essence: "結構決定行為；看不見結構，就只能怪個人意志。",
+        wisdom: "不要只問誰錯了，要問哪個結構讓錯誤反覆出現。",
+        model: "層級模型：從表層事件下鑽到深層結構，再回到可控行動。",
+        example: "拖延不是懶；可能是目標太大、回饋太慢、環境摩擦太高。"
+      },
+      {
+        name: "泛化能力OS",
+        enName: "Generalization OS",
+        zh: "把同一個模型遷移到健康、教育、AI、財富、關係與人生。",
+        en: "Transfer one model across health, education, AI, wealth, relationships, and life.",
+        mechanism: "原情境 → 核心結構 → 去除表象 → 對應新情境 → 測試修正。",
+        formula: "Transfer = Same Structure × New Context",
+        essence: "泛化能力讓一份學習產生多份收益。",
+        wisdom: "真正會學的人，不是學很多，而是讓一個模型到處發光。",
+        model: "類比遷移模型：只要深層結構相同，表面領域不同也能套用。",
+        example: "複利模型可用在金錢、健康、英文單字、人際信任與技能累積。"
+      },
+      {
+        name: "世界模型OS",
+        enName: "World Model OS",
+        zh: "建立可預測、可解釋、可更新的人生模型庫。",
+        en: "Build a library of life models that can predict, explain, and update reality.",
+        mechanism: "觀察 → 假設 → 預測 → 行動 → 回饋 → 修正。",
+        formula: "World Model = Prediction + Explanation + Update Rule",
+        essence: "世界模型是大腦用來導航現實的內建地圖。",
+        wisdom: "痛苦常常不是世界太亂，而是地圖太舊。",
+        model: "貝葉斯更新模型：新的證據進來，舊信念就要調整權重。",
+        example: "把失敗視為人格否定會停住；視為模型誤差就能迭代。"
+      },
+      {
+        name: "第一性原理OS",
+        enName: "First Principles OS",
+        zh: "回到目的、問題、缺席後果與演化原因，拆掉二手答案。",
+        en: "Return to purpose, problem, absence, and evolution to remove second-hand answers.",
+        mechanism: "現象 → 為何存在 → 解決什麼 → 沒有會怎樣 → 最小真理。",
+        formula: "Truth₁ = Purpose + Constraint + Necessary Cause",
+        essence: "第一性原理是從不可再拆的根源重新建構答案。",
+        wisdom: "不要急著最佳化答案，先確認自己問的是根問題。",
+        model: "根因模型：把社會慣性、流行說法與表層解法暫時拿掉。",
+        example: "教育的根本不是考試，而是讓人能理解世界並改善行動。"
+      },
+      {
+        name: "系統論OS",
+        enName: "Systems Thinking OS",
+        zh: "用輸入、過程、輸出、回饋、限制、槓桿理解任何系統。",
+        en: "Understand any system through input, process, output, feedback, constraint, and leverage.",
+        mechanism: "Input → Process → Output → Feedback → Optimization → Constraint → Leverage。",
+        formula: "System Performance = Feedback Quality / Key Constraint",
+        essence: "系統不是元素相加，而是元素互動後產生的整體行為。",
+        wisdom: "改變系統，要找限制與回饋，不要只增加努力。",
+        model: "控制論模型：透過回饋讓系統逐步接近目標狀態。",
+        example: "學英文不是多背而已；輸入、輸出、糾錯、複習頻率要形成閉環。"
+      },
+      {
+        name: "模型更新OS",
+        enName: "Model Updating OS",
+        zh: "每天重新定義一個舊概念，讓信念跟上現實。",
+        en: "Redefine one old concept every day so beliefs can keep up with reality.",
+        mechanism: "舊定義 → 現實衝突 → 新證據 → 權重調整 → 新行動。",
+        formula: "New Belief = Old Belief × Evidence Weight × Feedback",
+        essence: "成熟不是固執一致，而是能在證據面前更新。",
+        wisdom: "不更新模型的人，會用昨天的地圖處理今天的世界。",
+        model: "自由能原理：大腦會降低不確定性；健康更新比防衛更省能。",
+        example: "成功不是一次勝利，而是持續把策略、身份與環境對齊。"
+      },
+      {
+        name: "高Agency OS",
+        enName: "High Agency OS",
+        zh: "把注意力放回可控制、可驗證、可行動、可槓桿的下一步。",
+        en: "Return attention to what is controllable, testable, actionable, and high-leverage.",
+        mechanism: "現況 → 可控/不可控 → 最小行動 → 最快驗證 → 最大槓桿。",
+        formula: "Agency = Control × Speed × Feedback × Leverage",
+        essence: "高Agency是不把人生外包給情緒、環境或他人允許。",
+        wisdom: "先拿回一小塊控制權，大腦就會重新相信自己能行動。",
+        model: "控制點模型：把無力感轉成可操作變量，降低行動摩擦。",
+        example: "找不到方向時，不必先想一生，只要設計一個 24 小時內可驗證的小實驗。"
+      },
+      {
+        name: "Life OS",
+        enName: "Life Operating System",
+        zh: "把語言、抽象、結構、泛化、模型更新與行動整合成個人作業系統。",
+        en: "Integrate language, abstraction, structure, transfer, model updating, and action into a personal operating system.",
+        mechanism: "每日輸入 → 模型整理 → 反思 → 行動 → 回饋 → 世界模型升級。",
+        formula: "Life OS = Daily Input + Model Library + Reflection + Action Loop",
+        essence: "Life OS 是一套讓人每天變得更清醒、更可行動的內在系統。",
+        wisdom: "人生不是靠單次頓悟改變，而是靠每日模型更新累積。",
+        model: "複合系統模型：語言、習慣、關係、資源與身份互相影響。",
+        example: "每天讀一張卡、講出英文句、寫下反思、做一個小行動，就是一次大腦更新。"
+      }
+    ];
+
+    const categories = [
+      ["人生", ["選擇", "痛苦", "自由", "責任", "時間", "意義", "死亡", "成長", "自律", "身份", "孤獨", "使命", "習慣", "勇氣", "界線", "復原力", "自我認識", "生活設計", "長期主義", "內在秩序"]],
+      ["學習", ["注意力", "記憶", "複習", "輸出", "考試", "閱讀", "錯題", "專注", "遷移", "刻意練習", "筆記", "理解", "提問", "時間管理", "知識整理", "技能養成", "語言學習", "數學思維", "深度工作", "學習動機"]],
+      ["健康", ["睡眠", "飲食", "運動", "壓力", "疼痛", "代謝", "呼吸", "恢復", "習慣", "預防", "血糖", "免疫", "腸道", "荷爾蒙", "體態", "肌力", "心肺", "水分", "日照", "心理健康"]],
+      ["教育", ["提問", "回饋", "課程", "評量", "動機", "能力", "師生", "素養", "教案", "差異化", "班級經營", "自主學習", "專題學習", "閱讀素養", "探究能力", "同儕合作", "家校溝通", "學習歷程", "數位學習", "批判思考"]],
+      ["AI", ["提示詞", "自動化", "資料", "模型", "代理", "工作流", "評估", "幻覺", "部署", "協作", "RAG", "微調", "多模態", "AI倫理", "知識庫", "工具調用", "產品設計", "任務拆解", "品質控制", "人機協同"]],
+      ["情緒", ["焦慮", "憤怒", "悲傷", "羞愧", "孤獨", "嫉妒", "恐懼", "厭倦", "挫折", "期待", "內疚", "壓抑", "失落", "興奮", "麻木", "不安", "委屈", "自卑", "滿足", "平靜"]],
+      ["關係", ["信任", "界線", "溝通", "衝突", "親密", "合作", "承諾", "理解", "家庭", "友誼", "伴侶", "親子", "同事", "社群", "道歉", "傾聽", "期待管理", "情緒勞動", "互惠", "分離"]],
+      ["財富", ["收入", "成本", "風險", "複利", "資產", "現金流", "投資", "定價", "機會", "槓桿", "儲蓄", "預算", "負債", "保險", "稅務", "職涯", "商業模式", "時間價值", "風險分散", "財務自由"]],
+      ["信仰", ["價值", "敬畏", "儀式", "倫理", "希望", "苦難", "真理", "使命", "群體", "超越", "祈禱", "感恩", "謙卑", "良知", "奉獻", "寬恕", "終極關懷", "生命意義", "內在安定", "靈性成長"]],
+      ["高Agency", ["主動", "驗證", "決策", "速度", "資源", "限制", "行動", "復盤", "談判", "創造", "承擔", "定位", "目標", "優先級", "執行", "迭代", "求助", "抗壓", "自我授權", "機會設計"]]
+    ];
+    const modelBank = ["回饋模型", "限制模型", "複利模型", "熵增模型", "決策模型", "信任模型", "學習模型", "合作模型", "槓桿模型", "預測編碼模型", "自由能模型", "控制論模型", "輸入輸出模型", "適應模型", "身份模型", "風險模型", "迭代模型", "注意力模型", "資源模型", "網絡模型"];
+    const abilities = ["抽象能力", "結構能力", "泛化能力", "模型更新", "語言升維", "決策能力", "高Agency", "世界模型"];
+    const emotions = ["焦慮", "痛苦", "失敗感", "無力", "混亂", "卡住", "拖延", "害怕", "憤怒", "失望"];
+    const challenges = ["今天把一件事抽象化。", "今天找出一個限制模型。", "今天更新一句低維語言。", "今天建立一個新世界模型。", "今天完成一個高Agency行動。"];
+
+    const lowToHigh = [
+      ["我很焦慮", "目前預測誤差增加。", "My prediction error is rising."],
+      ["我很痛苦", "現有模型無法解釋現實。", "My current model cannot explain reality yet."],
+      ["我失敗了", "目前策略需要更新。", "My strategy needs an update."],
+      ["我沒天分", "目前能力尚未累積。", "My capability has not compounded yet."],
+      ["我很迷惘", "我的目標函數尚未清楚。", "My objective function is not clear yet."],
+      ["我做不到", "任務需要被拆成可控制變量。", "The task needs controllable variables."],
+      ["我被拒絕", "市場回饋正在校準定位。", "Feedback is calibrating my position."],
+      ["我很拖延", "啟動成本高於當前能量。", "The activation cost exceeds my current energy."],
+      ["我不被理解", "我的內部模型尚未成功外部化。", "My internal model has not been externalized clearly."],
+      ["我怕改變", "系統正在保護舊穩態。", "The system is protecting its old equilibrium."]
+    ];
+
+    const englishWords = [
+      ["abstraction", "/æbˈstrækʃən/", "abs- away + tract pull", "抽象化"],
+      ["structure", "/ˈstrʌktʃər/", "struere build", "結構"],
+      ["feedback", "/ˈfiːdbæk/", "feed + back", "回饋"],
+      ["constraint", "/kənˈstreɪnt/", "con together + stringere bind", "限制"],
+      ["leverage", "/ˈlevərɪdʒ/", "lever + age", "槓桿"],
+      ["generalization", "/ˌdʒenərəlaɪˈzeɪʃən/", "general + ize", "泛化"],
+      ["agency", "/ˈeɪdʒənsi/", "agent action", "主體行動力"],
+      ["optimization", "/ˌɑːptəməˈzeɪʃən/", "optim best", "最佳化"],
+      ["prediction", "/prɪˈdɪkʃən/", "pre before + dict say", "預測"],
+      ["model", "/ˈmɑːdl/", "modus measure", "模型"]
+    ];
+
+    function dayIndex(offset = 0) {
+      const start = new Date(new Date().getFullYear(), 0, 0);
+      return Math.floor((new Date() - start) / 86400000) + offset;
+    }
+
+    const learningAngles = [
+      { zh: "本質定義", en: "Core Definition", lens: "重新定義它真正解決的問題", verb: "define", focus: "目的與邊界", question: "它到底在解決什麼問題？" },
+      { zh: "限制分析", en: "Constraint Analysis", lens: "找出目前卡住系統的最大限制", verb: "locate the constraint in", focus: "限制與瓶頸", question: "哪個限制一解除，整個系統就會變好？" },
+      { zh: "回饋迴路", en: "Feedback Loop", lens: "看見輸入、行動、結果與修正之間的閉環", verb: "build a feedback loop for", focus: "回饋與修正", question: "我多久得到一次真實回饋？" },
+      { zh: "結構拆解", en: "Structural Mapping", lens: "拆成本體、關係、機制與控制點", verb: "map the structure of", focus: "元素與關係", question: "哪些元素正在互相影響？" },
+      { zh: "槓桿行動", en: "Leverage Action", lens: "找到最小但影響最大的下一步", verb: "find leverage in", focus: "小行動大效果", question: "哪個小動作最可能帶來連鎖改變？" },
+      { zh: "風險預警", en: "Risk Signal", lens: "辨識惡化前會出現的早期訊號", verb: "detect risk signals in", focus: "風險與預警", question: "如果它要失控，最早的訊號會是什麼？" },
+      { zh: "節律設計", en: "Rhythm Design", lens: "把偶發努力改成穩定節律", verb: "design a rhythm for", focus: "節奏與持續性", question: "它需要每天、每週或每月如何重複？" },
+      { zh: "行動實驗", en: "Action Experiment", lens: "設計 24 小時內能驗證的小實驗", verb: "test", focus: "驗證與迭代", question: "我今天能做哪個最小實驗？" },
+      { zh: "衡量指標", en: "Measurement Metric", lens: "把模糊感受變成可觀察指標", verb: "measure", focus: "指標與證據", question: "我要看哪個數字或現象才知道變好了？" },
+      { zh: "生活整合", en: "Life Integration", lens: "把模型放回真實生活與身份系統", verb: "integrate", focus: "身份與生活系統", question: "這個模型如何改變我今天的生活安排？" }
+    ];
+    function buildCards() {
+      const cards = [];
+      const cardAngles = learningAngles.filter(angle => ["本質定義", "限制分析", "回饋迴路", "槓桿行動", "行動實驗"].includes(angle.zh));
+      const bank = {
+        "人生": {
+          scenes: ["選社團時怕選錯", "被同學一句話影響一整天", "週末想休息又怕浪費時間", "答應別人後才發現自己很累", "看到別人很強就懷疑自己", "整理房間時想到長大後想成為誰", "考完試覺得人生很灰", "想改變但三天就放棄", "每天滑手機滑到很晚", "不敢承認自己真正想要什麼", "一個人吃飯覺得尷尬", "想做大事卻不知道從哪開始", "早上起床又重複昨天", "想舉手卻怕被笑", "朋友一直借東西讓你為難", "被罵後很久才恢復", "寫自我介紹不知道寫什麼", "排一天行程卻全部塞滿", "為了短暫開心放棄長期目標", "桌面很亂心也很亂"],
+          checks: ["選完後有沒有比較安心", "心情多久恢復", "晚上有沒有後悔", "身體有沒有鬆一點", "有沒有少比較一點", "能不能說出一個想成為的樣子", "有沒有找到一件還能做的小事", "這次能不能撐過第三天", "睡前手機時間有沒有少一點", "能不能講出真正想要的理由", "一個人時有沒有比較自在", "今天有沒有推進一公分", "早上是否少一點混亂", "有沒有多一次表達", "界線說完後關係有沒有更清楚", "恢復時間有沒有縮短", "是否多認識自己一點", "行程是否留白", "選擇是否符合長期目標", "環境是否變清爽"],
+          actions: ["寫下兩個選項各自的代價", "把那句話改寫成一個提醒", "留 20 分鐘真正休息", "拒絕一件不必要的小事", "記錄自己今天進步的一件事", "寫三個我想靠近的特質", "做一件能讓明天變好的小事", "把目標縮成三天版本", "睡前手機放遠一點", "寫一句我其實想要的是", "自己完成一件小事", "把大目標拆成第一步", "起床先整理書桌一角", "今天問一個問題", "用一句話說出界線", "做一個恢復心情的固定動作", "寫下三個我會的事", "刪掉一個不必要安排", "把想買的東西延後一天", "整理桌面五分鐘"]
+        },
+        "學習": {
+          scenes: ["數學題看到一半就想放棄", "英文單字背了又忘", "考前才發現範圍很多", "上課聽懂回家卻不會寫", "訂正錯題只抄答案", "讀文章看到長句就跳過", "同一題型一直錯", "寫作業一下就分心", "會一題卻不會換題目", "練習題做很多但沒進步", "筆記抄很滿卻看不懂", "老師問為什麼時說不出來", "不敢問問題怕被覺得笨", "讀書時間排太滿", "資料很多不知道放哪", "想學剪片或畫圖但亂練", "背英文只背中文意思", "公式會背但不懂為什麼", "讀書時一直開通知", "想到考試就煩"],
+          checks: ["能不能說出卡在哪一步", "隔天還記得幾個", "今天先處理哪一科", "是否能自己寫一題", "錯因有沒有被看見", "能不能抓出主詞動詞", "下次同題型是否少錯", "專心時間有沒有多五分鐘", "能不能換題也會做", "錯題率有沒有下降", "複習時是否看得懂", "能不能講出理由", "是否問出一個具體問題", "是否留休息時間", "是否有分類", "作品有沒有一點變好", "能不能造一句句子", "能不能畫圖解釋", "通知次數有沒有下降", "焦慮有沒有變成清單"],
+          actions: ["只找第一個看不懂的符號", "用一張小卡測自己", "列三個最先讀的重點", "回家立刻重做一題", "在錯題旁寫錯因", "把長句切三段", "整理一張題型卡", "設定 15 分鐘不碰手機", "找一題變形題", "少做五題但每題寫原因", "重寫一頁真正看得懂的筆記", "用一句話講解給自己聽", "把問題寫成：我卡在第幾步", "排 25 分鐘讀書加 5 分鐘休息", "幫資料取三個資料夾名稱", "今天只練一個技巧", "用單字造自己的句子", "把公式畫成生活圖", "讀書前關通知", "把考試範圍拆成小清單"]
+        },
+        "健康": {
+          scenes: ["睡前滑手機滑到眼睛酸", "早餐只喝甜飲到第三節就餓", "體育課跑兩圈就喘", "明天要考試所以肩膀很緊", "久坐後脖子和腰都酸", "下午突然很想睡", "緊張時呼吸變很淺", "假日補眠卻越睡越累", "想健康但每天忘記", "感冒前其實身體早有訊號", "喝手搖後精神忽高忽低", "班上有人感冒還共用水瓶", "肚子脹但不知道吃了什麼", "熬夜後臉和心情都亂", "背書包走路越走越駝", "搬課本時發現手臂很沒力", "爬樓梯到三樓就喘", "一整天幾乎沒喝水", "整天待室內覺得悶", "心情悶到連身體也重重的"],
+          checks: ["早上起來是否比較清醒", "第三節前會不會餓到發抖", "跑完恢復要幾分鐘", "肩膀有沒有放鬆", "酸痛位置有沒有減少", "下午精神是否平穩", "呼吸能不能慢下來", "補眠後是否真的有精神", "習慣有沒有連續三天", "有沒有提早休息", "精神是否少一點暴衝暴跌", "今天有沒有少一次共用", "肚子是否比較舒服", "皮膚和心情是否穩一點", "走路有沒有抬頭", "拿東西是否輕鬆一點", "爬樓梯喘的時間有沒有縮短", "尿色是否變淡", "白天有沒有曬到光", "能不能說出身體哪裡緊"],
+          actions: ["睡前 20 分鐘手機放到桌外", "早餐加一個蛋或無糖豆漿", "下課走操場半圈", "讀書前做三次慢呼吸", "每節下課轉肩 10 下", "午餐後走 5 分鐘", "用鼻子慢慢吸氣四拍", "假日起床時間不要差太多", "把水壺放在桌上看得到", "覺得怪怪的就早睡半小時", "甜飲改成半糖或小杯", "水瓶不要共用", "記下今天讓肚子脹的食物", "今晚提早關燈 15 分鐘", "背書包時兩邊肩帶都背", "用寶特瓶做 10 下手臂訓練", "每天爬一層樓不搭電梯", "每節課喝兩口水", "早上曬太陽 5 分鐘", "把心情用 1 到 10 分標出來"]
+        },
+        "教育": {
+          scenes: ["老師問有沒有問題全班安靜", "作業被退回卻不知道錯哪", "報告分工有人沒做", "考卷只看到分數沒看到原因", "上課很無聊但其實聽不懂", "有人學很快有人跟不上", "跟老師講話很緊張", "課本內容和生活接不起來", "教案很滿學生吸收不了", "同一題每個人卡點不同", "班上太吵聽不到重點", "想自己學卻不知道順序", "專題做成資料複製貼上", "讀文章只找答案不理解", "做實驗只想快點結束", "小組合作變成一個人做", "家長只問分數", "學習歷程不知道寫什麼", "線上課一下就分心", "看到新聞不知道怎麼判斷"],
+          checks: ["有沒有人問出具體問題", "學生知道下一步怎麼改嗎", "分工是否看得見", "錯因是否被整理", "能不能說出哪裡不懂", "慢的人是否有路徑", "對話是否更自然", "能不能舉生活例子", "學生記得住幾個重點", "卡點是否被分開", "聲音和規則是否清楚", "是否知道第一步", "是否有自己的問題", "能不能說出文章重點", "是否知道實驗目的", "每個人是否都有貢獻", "是否談到努力過程", "是否寫出反思", "是否有互動任務", "是否會查證"],
+          actions: ["把問題改成：我哪一步不懂", "回饋寫一個可修改動作", "分工表寫名字和時間", "考後寫三個錯因", "用便利貼匿名提問", "給不同難度的小任務", "先準備一句想問的話", "每課找一個生活例子", "一節課只抓三個重點", "把卡點分成讀題、方法、計算", "先約定安靜手勢", "列出自學三步驟", "先寫一個真正想研究的問題", "畫出文章心智圖", "實驗前先猜結果", "小組每人交一小段", "問今天學到的能力", "寫一段我怎麼改進", "線上課每 8 分鐘做一題", "查兩個來源再下結論"]
+        },
+        "AI": {
+          scenes: ["叫 AI 寫報告結果太空泛", "重複任務每天手動做很煩", "資料貼一堆卻找不到重點", "模型回答很像但不一定對", "想讓 AI 幫忙卻指令太模糊", "整理作業流程時步驟亂掉", "AI 答案看起來很順但有錯", "AI 編出不存在的資料", "想把作品放到網頁給同學看", "小組討論想用 AI 當助教", "想查資料但資料庫太亂", "想讓回答更像自己語氣", "圖片、文字、聲音混在一起", "擔心直接複製變成作弊", "班級資料散在不同檔案", "想讓 AI 會按工具做事", "做 App 不知道先設計誰用", "任務太大 AI 也答得亂", "想檢查答案品質", "人和 AI 分工不清楚"],
+          checks: ["答案是否有對象和重點", "有沒有少做重複動作", "是否能抓出三個重點", "是否有證據可查", "指令是否包含角色、任務、格式", "流程是否能照順序走", "是否有人工檢查", "來源是否存在", "同學是否能打開使用", "討論是否更快聚焦", "資料是否找得到", "語氣是否像自己", "輸出是否能看懂", "是否標明 AI 協助", "知識是否可搜尋", "工具是否真的完成事", "使用者是否清楚", "任務是否被拆小", "有沒有評分標準", "哪部分人做哪部分 AI 做"],
+          actions: ["指令加上：給國中生看的三段摘要", "找一件每天重複的事寫成步驟", "貼資料後要求列重點和疑問", "要求 AI 說出依據", "用角色、任務、格式重寫提示", "把流程寫成 1 到 5 步", "用自己的話驗算一次", "點開來源確認", "先做最小可用版本", "請 AI 列討論題目", "替資料加標題和標籤", "給 AI 一段自己的文字當範例", "先決定最後要文字、表格還是圖片", "在作業註明哪些是 AI 幫忙", "建立三個常用資料夾", "寫清楚工具要做的動作", "先寫使用者是誰", "把任務切成三個小問題", "做一張檢查表", "列出人負責判斷、AI 負責整理"]
+        }
+      };
+      const fallback = {
+        scenes: ["下課後想很多", "和同學聊天時卡住", "回家後覺得累", "準備明天的事時有點亂", "看到成績或訊息時心情變化", "做小組作業時出現摩擦", "想買東西或做決定時猶豫", "安靜下來才發現自己在意", "被別人的話影響", "想開始但拖很久", "事情太多排不出順序", "覺得自己做不好", "需要跟人說清楚", "遇到不公平的事", "想讓生活變穩", "面對新的機會", "做完一件事想復盤", "不知道該不該答應", "需要鼓起勇氣", "今天想比昨天好一點"],
+        checks: ["心情是否更清楚", "對話是否更順", "身體是否比較放鬆", "明天是否比較有方向", "反應是否變慢一點", "合作是否比較公平", "選擇是否更理性", "是否知道自己在意什麼", "是否少被帶著跑", "是否完成第一步", "順序是否更清楚", "是否少責怪自己", "是否把話說清楚", "是否看見自己的界線", "生活是否穩一點", "是否抓住一個機會", "是否知道下次怎麼改", "是否有勇氣拒絕", "是否多一次嘗試", "是否比昨天進步一點"],
+        actions: ["寫下現在最在意的一句話", "把想說的話先寫下來", "休息三分鐘再決定", "列出明天第一件事", "先深呼吸再回訊息", "把分工寫清楚", "買之前等十分鐘", "寫下我真正重視的是", "把別人的話和事實分開", "先做兩分鐘", "排出前三件事", "寫一個我做得到的版本", "用我感覺開頭說話", "說出一個界線", "固定一個小習慣", "問自己最小機會是什麼", "寫一行復盤", "把答應改成我想一下", "今天多試一次", "睡前寫一個小進步"]
+      };
+      const lowByAngle = {
+        "本質定義": ["我不知道這到底有什麼用", "這好像離我很遠", "我只是在照別人說的做", "我不懂為什麼要管這個", "這件事看起來很抽象"],
+        "限制分析": ["我整個人都不行", "我卡住一定是我太爛", "我不知道問題在哪", "我越想越亂", "我什麼都想改結果都沒改"],
+        "回饋迴路": ["我做了也不知道有沒有用", "我只知道很努力", "我看不出哪裡變好", "我一直重複同樣方法", "沒人告訴我對不對"],
+        "槓桿行動": ["我要改很多才會變好", "這件事太大了", "我沒有時間處理", "我不知道先做哪個", "我覺得開始很麻煩"],
+        "行動實驗": ["我想很多但不敢開始", "我怕做錯被笑", "我一定要準備好才能做", "我怕失敗", "我不知道這方法適不適合我"]
+      };
+      const anglePlan = {
+        "本質定義": {
+          high: (topic, d) => `先搞懂${topic}真正要幫你的地方：${d.scenes}。不是背名詞，是讓生活少一點亂。`,
+          world: (topic, d, model) => `${model}生活版：${topic}像抽屜標籤，標清楚才知道東西該放哪。今天看「${d.checks}」就知道方向有沒有對。`,
+          first: (topic, d) => `先問：我為什麼要管${topic}？答案要能放進生活，例如「${d.scenes}」。如果說不出用途，就先不要急著下結論。`,
+          reflect: (topic, d) => `如果用一句國中生聽得懂的話說${topic}，我會怎麼說？`,
+          action: (topic, d) => `今天把${topic}寫成一句用途：它可以幫我在「${d.scenes}」時更清楚。`
+        },
+        "限制分析": {
+          high: (topic, d) => `${topic}不是整包都壞掉，先找最卡的一點。現在最可能的卡點，就藏在「${d.scenes}」。`,
+          world: (topic, d, model) => `${model}生活版：像拉鍊卡住，不是衣服壞了，是某一格咬住。檢查「${d.checks}」，就能知道卡點有沒有鬆開。`,
+          first: (topic, d) => `限制分析是在省力。你不用一次改完${topic}，先找讓你最不順的地方，再做一個小修正。`,
+          reflect: (topic, d) => `關於${topic}，今天最卡我的一點是什麼？它和「${d.scenes}」有關嗎？`,
+          action: (topic, d) => `只改一個卡點：${d.actions}。其他先不要急。`
+        },
+        "回饋迴路": {
+          high: (topic, d) => `${topic}要有回饋才會進步。不要只說有努力，要看「${d.checks}」有沒有變。`,
+          world: (topic, d, model) => `${model}生活版：像投籃要看進不進，${topic}也要有小分數。今天的分數就是「${d.checks}」。`,
+          first: (topic, d) => `回饋不是批評，是導航。沒有回饋，${topic}就像閉著眼睛走路，很努力也可能走錯方向。`,
+          reflect: (topic, d) => `我今天可以用哪個小證據判斷${topic}有沒有好一點？`,
+          action: (topic, d) => `做完「${d.actions}」後，晚上用 1 到 5 分記錄結果。`
+        },
+        "槓桿行動": {
+          high: (topic, d) => `${topic}不用一次大翻修，先做一個小但有用的動作：${d.actions}。`,
+          world: (topic, d, model) => `${model}生活版：像推第一張骨牌，小動作對了，後面才會跟著動。這張骨牌就是「${d.actions}」。`,
+          first: (topic, d) => `槓桿的意思是少花力氣但真的有影響。對${topic}來說，今天先挑一個最小、最容易開始的動作。`,
+          reflect: (topic, d) => `如果我只用 10 分鐘改善${topic}，哪個動作最值得？`,
+          action: (topic, d) => `把「${d.actions}」排進今天，不求完美，只求真的做。`
+        },
+        "行動實驗": {
+          high: (topic, d) => `不要等準備到滿分才處理${topic}。先試一次小版本，讓結果告訴你下一步。`,
+          world: (topic, d, model) => `${model}生活版：像試穿鞋子，想再久都不如走兩步。${topic}今天的試穿，就是「${d.actions}」。`,
+          first: (topic, d) => `小實驗的目的不是證明你很強，而是收集資料。就算不成功，也會知道哪裡要改。`,
+          reflect: (topic, d) => `我能不能替${topic}設計一個失敗也沒關係的小測試？`,
+          action: (topic, d) => `今天做一輪小實驗：${d.actions}，晚上只記錄發生了什麼。`
+        }
+      };
+      const pickDetail = (category, ti) => {
+        const source = bank[category] || fallback;
+        return {
+          scenes: source.scenes[ti % source.scenes.length],
+          checks: source.checks[ti % source.checks.length],
+          actions: source.actions[ti % source.actions.length]
+        };
+      };
+      categories.forEach(([category, topics], ci) => {
+        cardAngles.forEach((angle, k) => {
+          const plan = anglePlan[angle.zh];
+          topics.forEach((topic, ti) => {
+            const id = ci * 100 + k * topics.length + ti + 1;
+            const model = modelBank[(id + k) % modelBank.length];
+            const ability = abilities[(id + ci + k) % abilities.length];
+            const emo = emotions[(id + ti + k) % emotions.length];
+            const word = englishWords[(id + ti + k) % englishWords.length];
+            const d = pickDetail(category, ti);
+            const title = `${category}｜${topic}・${angle.zh}`;
+            const variant = (ti + k * 3 + ci) % 5;
+            const highSet = [
+              `今天談${topic}，不從大道理開始，先看「${d.scenes}」。${plan.high(topic, d)}`,
+              `${topic}如果只剩口號，很快就忘；把它放進「${d.scenes}」，才知道下一步。`,
+              `看到「${d.scenes}」時，就是練${topic}的時候。先做小改變，再看生活有沒有回應。`,
+              `${topic}不用講得很難。今天只問：我能不能做「${d.actions}」，讓事情好一點？`,
+              `真正懂${topic}，不是會背解釋，而是在「${d.scenes}」時知道怎麼調整。`
+            ];
+            const plainSet = [
+              `白話說：這張卡只處理一個真實畫面：「${d.scenes}」。先做「${d.actions}」，不要急著一次改全部。`,
+              `換成國中生活：${topic}不是考卷名詞，而是「${d.scenes}」這種時刻會用到的能力。`,
+              `你可以把${topic}想成今天的一個小任務：做「${d.actions}」，再觀察「${d.checks}」。`,
+              `這張卡的重點很簡單：遇到「${d.scenes}」時，不罵自己，先找一個能動的小地方。`,
+              `生活版${topic}：不要先求完美，先讓「${d.scenes}」比昨天好處理一點。`
+            ];
+            const worldSet = [
+              `${model}生活版：像抽屜貼標籤，${topic}先分清用途，才不會全部塞在一起。今天看「${d.checks}」。`,
+              `${model}生活版：像遊戲破關，${topic}不是一次打完，而是先完成「${d.actions}」這個小任務。`,
+              `${model}生活版：像調音量，${topic}不用開到最大，只要調到今天剛好能做。檢查點是「${d.checks}」。`,
+              `${model}生活版：像整理桌面，先清掉一個最礙事的東西。${topic}今天先從「${d.actions}」開始。`,
+              `${model}生活版：像看天氣決定帶傘，${topic}也要看訊號；今天的訊號就是「${d.checks}」。`
+            ];
+            const firstSet = [
+              `先問：${topic}到底幫我處理哪個生活麻煩？如果答案能連到「${d.scenes}」，它就不是空話。`,
+              `${topic}的重點不是變厲害給別人看，而是讓我在「${d.scenes}」時少一點慌。`,
+              `如果拿掉${topic}，我可能還是會遇到「${d.scenes}」，但只會靠忍耐。學它，是為了多一個選擇。`,
+              `${topic}存在的理由很簡單：讓我知道今天該調哪裡，而不是整個人亂掉。`,
+              `學${topic}不是背定義，是把「${d.scenes}」變成可以處理的小問題。`
+            ];
+            const reflectSet = [
+              `今天遇到「${d.scenes}」時，我第一個反應是什麼？`,
+              `如果${topic}只改一點點，我最希望哪裡先變好？`,
+              `我能不能用「${d.checks}」判斷自己有沒有進步？`,
+              `這件事裡，我是在處理問題，還是在責怪自己？`,
+              `如果朋友遇到同樣的${topic}問題，我會怎麼用白話提醒他？`
+            ];
+            const actionSet = [
+              `今天就做：${d.actions}。做完不要評分自己，只記錄結果。`,
+              `下課或睡前花 3 分鐘做「${d.actions}」，看看「${d.checks}」有沒有變。`,
+              `把「${d.actions}」寫在便條紙上，今天只完成這一件小事。`,
+              `遇到「${d.scenes}」時，先停 10 秒，再做「${d.actions}」。`,
+              `今晚回想一次：我有沒有做「${d.actions}」？有就算完成今天的練習。`
+            ];
+            const high = highSet[variant];
+            const en = [`One small step can make today easier.`, `I can check one result before I judge myself.`, `A small action is better than a big worry.`, `I can learn from one everyday scene.`, `Today I will try, check, and adjust.`][variant];
+            cards.push({
+              id, category, topic, angle: angle.zh, title, model, ability, emotion: emo,
+              high, en,
+              plain: `${plainSet[variant]} 這張專屬於「${category}｜${topic}」。`,
+              highSchool: `國中版：${plainSet[(variant + 1) % plainSet.length]}`,
+              abstract: `生活事件：${d.scenes}。我先找小線索，再做小動作，最後看「${d.checks}」。`,
+              structure: `拆法：畫面是「${d.scenes}」；能做的是「${d.actions}」；檢查點是「${d.checks}」。`,
+              generalization: `同一招可以換到別的事：先抓真實畫面，再做小動作，最後看證據。`,
+              first: `在「${category}｜${topic}」這張卡裡，${firstSet[variant]}`,
+              world: worldSet[variant],
+              life: `生活例子：${d.scenes}。`,
+              student: `國中例子：今天不要只想${topic}，直接做「${d.actions}」。`,
+              teacher: `老師例子：問學生「你在哪個畫面卡住？」比只說加油更有用。`,
+              medical: `身心例子：用「${d.checks}」看身體或心情的訊號，不用硬撐。`,
+              startup: `做事例子：先把「${d.actions}」做成小版本，再看結果調整。`,
+              reflect: `關於「${category}｜${topic}」：${reflectSet[variant]}`,
+              action: `${actionSet[variant]}（今天只練${topic}）`,
+              low: lowByAngle[angle.zh][ti % lowByAngle[angle.zh].length],
+              upgrade: high,
+              lowEn: `I can try one small step today.`,
+              word: word[0], ipa: word[1], root: word[2], wordZh: word[3],
+              exam: `I can use ${word[0]} to explain one small everyday change.`,
+              daily: `Today I will try one small step and check the result.`
+            });
+          });
+        });
+      });
+      return cards;
+    }    const cards = buildCards();
+    const state = {
+      selectedCategory: "全部",
+      query: "",
+      lang: "both",
+      favOnly: false,
+      limit: 18,
+      dailyOffset: 0,
+      view: "grid9"
+    };
+
+    const store = {
+      get favs() { return JSON.parse(localStorage.getItem("luos:favs") || "[]"); },
+      set favs(v) { localStorage.setItem("luos:favs", JSON.stringify(v)); },
+      get history() { return JSON.parse(localStorage.getItem("luos:history") || "[]"); },
+      set history(v) { localStorage.setItem("luos:history", JSON.stringify(v.slice(0, 80))); },
+      get streak() { return JSON.parse(localStorage.getItem("luos:streak") || '{"count":0,"last":""}'); },
+      set streak(v) { localStorage.setItem("luos:streak", JSON.stringify(v)); }
+    };
+
+    function todayKey(d = new Date()) { return d.toISOString().slice(0, 10); }
+
+    function updateStreak() {
+      const s = store.streak;
+      const today = todayKey();
+      if (s.last === today) return;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      store.streak = { count: s.last === yesterday ? s.count + 1 : 1, last: today };
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return alert("這個瀏覽器不支援語音朗讀。");
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = .86;
+      u.pitch = 1;
+      speechSynthesis.speak(u);
+    }
+
+    function favToggle(id) {
+      const favs = new Set(store.favs);
+      favs.has(id) ? favs.delete(id) : favs.add(id);
+      store.favs = [...favs];
+      render();
+    }
+
+    function addHistory(card) {
+      const h = store.history.filter(x => x.id !== card.id);
+      h.unshift({ id: card.id, title: card.title, at: new Date().toLocaleString("zh-TW") });
+      store.history = h;
+      renderStats();
+    }
+
+    function getDaily() {
+      return cards[(dayIndex(state.dailyOffset) * 17) % cards.length];
+    }
+
+    function textMatch(card, q) {
+      if (!q) return true;
+      const hay = Object.values(card).join(" ").toLowerCase();
+      return hay.includes(q.toLowerCase());
+    }
+
+    function filteredCards() {
+      const favs = new Set(store.favs);
+      return cards.filter(card => {
+        const cat = state.selectedCategory === "全部" || card.category === state.selectedCategory;
+        const fav = !state.favOnly || favs.has(card.id);
+        return cat && fav && textMatch(card, state.query);
+      });
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+    }
+
+    function markText(s) {
+      if (!state.query) return esc(s);
+      const safe = esc(s);
+      const q = esc(state.query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(q, "gi"), m => `<mark>${m}</mark>`);
+    }
+
+    function zhVisible() { return state.lang === "both" || state.lang === "zh"; }
+    function enVisible() { return state.lang === "both" || state.lang === "en"; }
+
+    function cardHtml(card) {
+      const favs = new Set(store.favs);
+      return `
+        <article class="card" data-open="${card.id}">
+          <div class="meta">
+            <span class="tag">${card.category} · ${card.ability}</span>
+            <span>#${card.id}</span>
+          </div>
+          <h3 class="card-title">${markText(card.title)}</h3>
+          ${zhVisible() ? `<p class="quote">${markText(card.high)}</p>` : ""}
+          ${enVisible() ? `<p class="english">${markText(card.en)}</p>` : ""}
+          ${zhVisible() ? `<p class="plain">${markText(card.plain)}</p>` : ""}
+          <div class="toolbar">
+            <button class="small-btn" data-speak="${card.id}" title="朗讀英文">🔊</button>
+            <button class="small-btn" data-fav="${card.id}" title="收藏">${favs.has(card.id) ? "♥" : "♡"}</button>
+            <button data-read="${card.id}">完成閱讀</button>
+          </div>
+          <div class="fields">
+            <div class="field"><b>低維→高維</b><span>${markText(card.low)} → ${markText(card.upgrade)}</span></div>
+            <div class="field"><b>世界模型</b><span>${markText(card.world)}</span></div>
+            <div class="field"><b>第一性原理</b><span>${markText(card.first)}</span></div>
+            <div class="field"><b>英文單字</b><span>${esc(card.word)} ${esc(card.ipa)}｜${esc(card.wordZh)}｜${esc(card.root)}</span></div>
+            <div class="field"><b>生活英文</b><span>${esc(card.exam)}</span></div>
+            <div class="field"><b>今日反思</b><span>${markText(card.reflect)}</span></div>
+            <div class="field"><b>今日行動</b><span>${markText(card.action)}</span></div>
+          </div>
+        </article>`;
+    }
+
+    function renderNav() {
+      const nav = document.querySelector("#nav");
+      const items = ["首頁", "十大能力", "卡片學習", "圖像模式", "閱讀紀錄"];
+      const anchors = ["home", "modules", "cards", "visuals", "history"];
+      nav.innerHTML = items.map((x, i) => `<button onclick="document.getElementById('${anchors[i]}').scrollIntoView()"><span>${x}</span><span>›</span></button>`).join("");
+    }
+
+    function renderModules() {
+      document.querySelector("#moduleGrid").innerHTML = modules.map((m, i) => `
+        <article class="module span-6">
+          <div class="module-head">
+            <span class="tag">${String(i + 1).padStart(2, "0")} · ${esc(m.enName)}</span>
+            <button class="small-btn" data-module-speak="${i}" title="朗讀英文能力說明">🔊</button>
+          </div>
+          <strong>${esc(m.name)}</strong>
+          <p class="plain">${esc(m.zh)}</p>
+          <p class="module-en">${esc(m.en)}</p>
+          <div class="module-detail">
+            <div class="detail-row"><b>生成機制</b><span>${esc(m.mechanism)}</span></div>
+            <div class="detail-row"><b>Formula</b><span>${esc(m.formula)}</span></div>
+            <div class="detail-row"><b>本質</b><span>${esc(m.essence)}</span></div>
+            <div class="detail-row"><b>智慧</b><span>${esc(m.wisdom)}</span></div>
+            <div class="detail-row"><b>模型</b><span>${esc(m.model)}</span></div>
+            <div class="detail-row"><b>Example</b><span>${esc(m.example)}</span></div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderFilters() {
+      const filters = ["全部", ...categories.map(c => c[0])];
+      document.querySelector("#filters").innerHTML = filters.map(x => `<button class="pill ${state.selectedCategory === x ? "active" : ""}" data-cat="${x}">${x}</button>`).join("");
+    }
+
+    function renderDaily() {
+      const d = getDaily();
+      const favs = new Set(store.favs);
+      document.querySelector("#dailyQuote").textContent = d.high;
+      document.querySelector("#dailyEnglish").textContent = d.en;
+      document.querySelector("#dailyPlain").textContent = d.plain;
+      document.querySelector("#dailyModel").textContent = d.world;
+      document.querySelector("#dailyReflection").textContent = d.reflect;
+      document.querySelector("#dailyChallenge").textContent = challenges[dayIndex(state.dailyOffset) % challenges.length];
+      document.querySelector("#dailyAction").textContent = d.action;
+      document.querySelector("#favDaily").textContent = favs.has(d.id) ? "♥ 已收藏" : "♡ 收藏";
+    }
+
+    function renderCards() {
+      const list = filteredCards();
+      document.querySelector("#resultText").textContent = `顯示 ${Math.min(state.limit, list.length)} / ${list.length} 張卡片`;
+      document.querySelector("#cardGrid").innerHTML = list.slice(0, state.limit).map(cardHtml).join("") || `<article class="card"><h3>找不到卡片</h3><p class="plain">換個關鍵字或取消我的最愛篩選。</p></article>`;
+    }
+
+    function renderDiagram() {
+      const d = getDaily();
+      const box = document.querySelector("#diagram");
+      if (state.view === "flow") {
+        box.innerHTML = `<div class="flow">
+          ${["Input", "Process", "Output", "Feedback", "Optimization", "Constraint", "Leverage"].map((x, i) => `<div class="node"><b>${x}</b><span>${[d.topic, d.structure, d.action, d.reflect, d.upgrade, d.emotion, d.model][i]}</span></div>`).join("")}
+        </div>`;
+        return;
+      }
+      box.innerHTML = `<div class="diagram-grid">
+        <div class="node"><b>主題</b><span>${d.topic}</span></div>
+        <div class="node"><b>高維語言</b><span>${d.upgrade}</span></div>
+        <div class="node"><b>世界模型</b><span>${d.model}</span></div>
+        <div class="node"><b>抽象能力</b><span>${d.abstract}</span></div>
+        <div class="node"><b>結構能力</b><span>${d.structure}</span></div>
+        <div class="node"><b>泛化能力</b><span>${d.generalization}</span></div>
+        <div class="node"><b>第一性原理</b><span>${d.first}</span></div>
+        <div class="node"><b>生活例子</b><span>${d.life}</span></div>
+        <div class="node"><b>今日行動</b><span>${d.action}</span></div>
+      </div>`;
+    }
+
+    function renderHistory() {
+      const h = store.history;
+      document.querySelector("#historyList").innerHTML = h.length ? h.slice(0, 12).map(x => `
+        <div class="list-item"><span>${esc(x.title)}</span><span class="sub">${esc(x.at)}</span></div>
+      `).join("") : `<div class="list-item"><span>尚無閱讀紀錄</span><span class="sub">完成閱讀後會出現在這裡</span></div>`;
+    }
+
+    function renderStats() {
+      document.querySelector("#streak").textContent = store.streak.count || 0;
+      document.querySelector("#readCount").textContent = store.history.length;
+      document.querySelector("#favCount").textContent = store.favs.length;
+      document.querySelector("#totalCount").textContent = cards.length;
+    }
+
+    function render() {
+      renderDaily();
+      renderFilters();
+      renderCards();
+      renderDiagram();
+      renderHistory();
+      renderStats();
+    }
+
+    document.addEventListener("click", e => {
+      const cat = e.target.closest("[data-cat]");
+      if (cat) {
+        state.selectedCategory = cat.dataset.cat;
+        state.limit = 18;
+        render();
+      }
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) speak(cards.find(c => c.id == speakBtn.dataset.speak).en);
+      const moduleSpeakBtn = e.target.closest("[data-module-speak]");
+      if (moduleSpeakBtn) {
+        const m = modules[Number(moduleSpeakBtn.dataset.moduleSpeak)];
+        speak(`${m.enName}. ${m.en} Formula: ${m.formula}`);
+      }
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) favToggle(Number(favBtn.dataset.fav));
+      const readBtn = e.target.closest("[data-read]");
+      if (readBtn) addHistory(cards.find(c => c.id == readBtn.dataset.read));
+      const viewBtn = e.target.closest("[data-view]");
+      if (viewBtn) {
+        state.view = viewBtn.dataset.view;
+        document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b === viewBtn));
+        renderDiagram();
+      }
+    });
+
+    document.querySelector("#search").addEventListener("input", e => {
+      state.query = e.target.value.trim();
+      state.limit = 18;
+      renderCards();
+    });
+
+    document.querySelector("#speakDaily").addEventListener("click", () => speak(getDaily().en));
+    document.querySelector("#favDaily").addEventListener("click", () => favToggle(getDaily().id));
+    document.querySelector("#nextDaily").addEventListener("click", () => { state.dailyOffset++; render(); });
+    document.querySelector("#tenBtn").addEventListener("click", () => {
+      state.limit = state.limit === 10 ? 18 : 10;
+      renderCards();
+      document.querySelector("#cards").scrollIntoView();
+    });
+    document.querySelector("#favOnly").addEventListener("click", e => {
+      state.favOnly = !state.favOnly;
+      e.currentTarget.classList.toggle("active", state.favOnly);
+      renderCards();
+    });
+
+    [["#modeBoth", "both"], ["#modeZh", "zh"], ["#modeEn", "en"]].forEach(([sel, mode]) => {
+      document.querySelector(sel).addEventListener("click", () => {
+        state.lang = mode;
+        document.querySelectorAll(".seg button").forEach(b => {
+          if (["modeBoth", "modeZh", "modeEn"].includes(b.id)) b.classList.remove("active");
+        });
+        document.querySelector(sel).classList.add("active");
+        renderCards();
+      });
+    });
+
+    updateStreak();
+    renderNav();
+    renderModules();
+    render();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
